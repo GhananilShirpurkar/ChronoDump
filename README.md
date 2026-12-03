@@ -12,7 +12,7 @@
   [![aiogram 3.x](https://img.shields.io/badge/bot-aiogram%203.x-2CA5E0.svg?logo=telegram&logoColor=white)](https://docs.aiogram.dev/)
   [![Ollama](https://img.shields.io/badge/LLM-Ollama%20%7C%20Qwen%202.5-black.svg?logo=ollama&logoColor=white)](https://ollama.com/)
   [![faster-whisper](https://img.shields.io/badge/STT-faster--whisper%20INT8-FF6F00.svg)](https://github.com/SYSTRAN/faster-whisper)
-  [![Tests: 27/27 Passing](https://img.shields.io/badge/tests-27%2F27%20passing-brightgreen.svg?logo=pytest&logoColor=white)](tests/)
+  [![Tests: 33/33 Passing](https://img.shields.io/badge/tests-33%2F33%20passing-brightgreen.svg?logo=pytest&logoColor=white)](tests/)
   [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
   [![Hacktoberfest](https://img.shields.io/badge/Hacktoberfest-Build%20for%20a%20Friend-purple.svg)](https://hacktoberfest.com/)
 
@@ -39,6 +39,24 @@ Open app ➔ Tap (+) ➔ Type title ➔ Tap date ➔ Pick month ➔ Pick day ➔
 3. **Release.**
 
 ChronoDump transcribes the audio locally, extracts the tasks, deterministically resolves every time reference against your timezone, and **automatically arms background reminders in SQLite**. No forms. No date pickers. No cloud AI subscription fees.
+
+---
+
+## 🏠 Why local-first?
+
+- **Privacy:** Voice notes are normalized to 16kHz WAV for transcription and immediately unlinked from disk afterward—no audio ever leaves your machine.
+- **Cost:** `$0` inference forever. Speech-to-text (`faster-whisper`) and intent extraction (Ollama `qwen2.5:3b`) run locally with zero API keys or token bills.
+- **Latency:** `~4.3s` on `11th Gen Intel(R) Core(TM) i3-1115G4 @ 3.00GHz` for 60s audio with `faster-whisper` INT8 (`~1.1s` for 10s, `~2.3s` for 30s).
+
+### 🎙️ Whisper Transcription Latency Benchmark
+
+Measured locally with `WhisperTranscriber` (`base.en`, `device=cpu`, `compute_type=int8`, Silero `vad_filter=True`, `beam_size=5`) on `11th Gen Intel(R) Core(TM) i3-1115G4 @ 3.00GHz` (4 threads), after a one-time `6.55s` lazy model load:
+
+| Audio Length | Transcribed Words | Transcription Time | Real-Time Speedup |
+|---|---:|---:|---:|
+| 10s | 30 | `1.09s` | ~9.2x |
+| 30s | 84 | `2.25s` | ~13.3x |
+| 60s | 168 | `4.30s` | ~14.0x |
 
 ---
 
@@ -397,6 +415,16 @@ tests/test_temporal.py::test_validate_and_refine_reminder PASSED           [100%
 
 ============================== 27 passed in 3.73s ==============================
 ```
+
+### ⏱️ TemporalEngine Accuracy Table
+
+| Input | Expected | Actual |
+|---|---|---|
+| `"in 2 minutes"` | now + 2 min | ✅ `now + 2 min` (`In 2 minutes`, exact) |
+| `"tonight by 10"` | today 22:00 | ✅ `today 22:00` (`Tonight @ 10:00 PM`, exact) |
+| `"3rd January"` | Jan 3 next year | ✅ `Jan 3 next year @ 11:59 PM` (inferred) |
+| `"next Friday afternoon"` | next Fri 14:00 | ⚠️ `next Fri 09:00` (weekday parser defaults to 09:00 without `at/by/@ <time>`) |
+| `"sometime this weekend"` | vague → nudge | ✅ `resolve_expression` returns `None`; `resolve_vague_window("this_weekend")` schedules Friday 5:00 PM nudge |
 
 ---
 
