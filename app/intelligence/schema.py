@@ -1,6 +1,7 @@
 """Pydantic v2 schemas for structured LLM input/output validation."""
 
 from typing import List, Optional
+
 from pydantic import BaseModel, Field
 
 

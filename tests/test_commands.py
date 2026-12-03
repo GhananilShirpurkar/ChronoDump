@@ -2,12 +2,12 @@
 
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+
 import pytest
 
 from app.bot.messages import (
     format_focus_status,
     format_notes_view,
-    format_queue_header,
     format_stats_view,
     format_today_agenda,
 )
@@ -41,15 +41,19 @@ def test_today_agenda_query_and_formatting():
     get_or_create_user(user_id, "Asia/Kolkata")
     now = datetime.now(tz)
 
-    # 1. Reminder for today
-    rem_today = create_reminder(
+    # 1. Reminder for today (clamp before midnight so test is deterministic late at night)
+    today_target = min(
+        now + timedelta(hours=2),
+        now.replace(hour=23, minute=59, second=0, microsecond=0),
+    )
+    create_reminder(
         user_id=user_id,
         task="Finish report",
-        target_timestamp=now + timedelta(hours=2),
+        target_timestamp=today_target,
         display_time="Tonight @ 8:00 PM",
     )
     # 2. Reminder for tomorrow (should not appear in /today)
-    rem_tmrw = create_reminder(
+    create_reminder(
         user_id=user_id,
         task="Next day task",
         target_timestamp=now + timedelta(days=1, hours=2),

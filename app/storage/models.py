@@ -2,7 +2,8 @@
 
 import json
 from datetime import datetime, timezone
-from typing import List, Optional
+from typing import List
+
 from sqlalchemy import BigInteger, Column, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import declarative_base, relationship
 

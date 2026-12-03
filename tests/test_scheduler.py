@@ -1,9 +1,7 @@
 """Integration tests for Database persistence, APScheduler, Snooze, Complete, and Undo."""
 
-import os
-import tempfile
 from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
+
 import pytest
 
 from app.scheduler.jobs import SchedulerService
@@ -11,10 +9,7 @@ from app.storage.database import (
     complete_reminder,
     create_dump,
     create_reminder,
-    create_vague_clarification,
     get_or_create_user,
-    get_reminder,
-    init_db,
     snooze_reminder,
     undo_complete_reminder,
     update_user_timezone,

@@ -3,7 +3,7 @@
 import re
 from datetime import datetime, time, timedelta
 from typing import List, Optional, Tuple
-from zoneinfo import ZoneInfo
+
 from dateutil import parser as date_parser
 
 # Word-to-number mapping for common spoken words
@@ -290,7 +290,6 @@ class TemporalEngine:
         """
         Produce clarify_at boundary datetime and options list for vague expressions.
         """
-        tz = ref_now.tzinfo
         window_clean = window.lower().strip()
 
         if "weekend" in window_clean:
@@ -358,7 +357,7 @@ class TemporalEngine:
                     parsed = parsed.replace(tzinfo=tz)
                 else:
                     parsed = parsed.astimezone(tz)
-                
+
                 # If target is in the past, attempt to resolve from task text
                 if parsed < ref_now:
                     resolved_dt, display_time, conf = cls.resolve_expression(task, ref_now)

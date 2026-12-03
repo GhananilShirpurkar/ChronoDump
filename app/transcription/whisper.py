@@ -3,6 +3,7 @@
 import logging
 from pathlib import Path
 from typing import Optional, Tuple
+
 from faster_whisper import WhisperModel
 
 from app.config import settings

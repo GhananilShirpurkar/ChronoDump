@@ -6,6 +6,7 @@ import re
 from datetime import datetime
 from typing import Optional, Tuple
 from zoneinfo import ZoneInfo
+
 import ollama
 
 from app.config import settings
@@ -46,6 +47,7 @@ class LLMClient:
         ]
 
         raw_response = ""
+        first_error_msg = ""
         try:
             response = await self.client.chat(
                 model=self.model,
@@ -59,13 +61,14 @@ class LLMClient:
             logger.info("Successfully extracted structured dump from Ollama on first attempt.")
             return self._refine_with_temporal_engine(extracted, now), False
         except Exception as first_error:
-            logger.warning(f"First extraction attempt failed: {first_error}. Attempting repair retry...")
+            first_error_msg = str(first_error)
+            logger.warning(f"First extraction attempt failed: {first_error_msg}. Attempting repair retry...")
 
         # Failure 1 — Retry with repair prompt
         try:
             repair_user_prompt = REPAIR_PROMPT.format(
                 invalid_json=raw_response,
-                error_message=str(first_error),
+                error_message=first_error_msg,
                 current_datetime=current_dt_str,
             )
             repair_messages = [

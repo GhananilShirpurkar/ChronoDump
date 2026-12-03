@@ -8,14 +8,8 @@ from app.bot.keyboards import (
     get_timezone_keyboard,
 )
 from app.bot.messages import (
-    format_clarification_prompt,
-    format_confirm_completion,
     format_reminder_alert,
     format_response_card,
-    format_task_completed,
-    format_task_snoozed,
-    format_timezone_updated,
-    format_unauthorized_rejection,
 )
 from app.intelligence.schema import ExtractedDump, ScheduledReminder, VagueReminder
 

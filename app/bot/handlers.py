@@ -3,15 +3,13 @@
 import logging
 import time
 from datetime import datetime, timedelta, timezone
-from typing import Optional
 from zoneinfo import ZoneInfo
+
 from aiogram import Bot, F, Router
 from aiogram.filters import Command
 from aiogram.types import CallbackQuery, Message
 
 from app.bot.keyboards import (
-    get_clarification_keyboard,
-    get_degraded_arm_keyboard,
     get_focus_keyboard,
     get_queue_item_keyboard,
     get_reminder_action_keyboard,
@@ -50,7 +48,6 @@ from app.bot.messages import (
     format_today_agenda,
     format_transcribing_voice,
 )
-from app.config import settings
 from app.ingestion.audio import AudioIngestion
 from app.ingestion.text import TextIngestion
 from app.intelligence.llm import LLMClient
@@ -486,7 +483,7 @@ async def handle_clarification_pick(callback: CallbackQuery) -> None:
         confidence=conf,
         dump_id=clarification.dump_id,
     )
-    job_id = scheduler_service.schedule_reminder(new_rem.id, resolved_dt)
+    scheduler_service.schedule_reminder(new_rem.id, resolved_dt)
     resolve_vague_clarification(clarification_id, "clarified")
 
     await callback.message.edit_text(

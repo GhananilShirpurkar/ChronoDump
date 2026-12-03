@@ -30,7 +30,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pytest pytest-asyncio
+          pip install pytest pytest-asyncio ruff
+
+      - name: Lint with Ruff
+        run: |
+          ruff check app tests
 
       - name: Code Syntax & Import Validation
         run: |

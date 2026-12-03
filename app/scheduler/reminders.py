@@ -2,6 +2,7 @@
 
 import logging
 from typing import Optional
+
 from aiogram import Bot
 from aiogram.exceptions import TelegramAPIError
 
@@ -49,8 +50,9 @@ async def execute_reminder_job(reminder_id: int) -> None:
 
     # Check if user is currently in Focus Mode
     from datetime import timedelta
-    from app.storage.database import get_user_focus, snooze_reminder
+
     from app.scheduler.jobs import scheduler_service
+    from app.storage.database import get_user_focus, snooze_reminder
     focus_until = get_user_focus(reminder.user_id)
     if focus_until:
         logger.info(f"User {reminder.user_id} in Focus Mode until {focus_until}. Postponing reminder {reminder_id}.")

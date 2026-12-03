@@ -5,7 +5,9 @@ import subprocess
 import uuid
 from pathlib import Path
 from typing import Optional
+
 from aiogram import Bot
+
 from app.config import settings
 
 logger = logging.getLogger(__name__)
@@ -52,7 +54,7 @@ class AudioIngestion:
             str(output_path),
         ]
         try:
-            result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+            subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
             logger.info(f"Normalized audio to {output_path}")
             # Remove original input file to save disk space
             if input_path.exists() and input_path != output_path:

@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 # Load environment variables from .env file
@@ -15,7 +16,7 @@ class Settings:
 
     def __init__(self) -> None:
         self.TELEGRAM_BOT_TOKEN: str = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-        
+
         user_id_raw = os.getenv("AUTHORIZED_USER_ID", "0").strip()
         try:
             self.AUTHORIZED_USER_ID: int = int(user_id_raw)

@@ -10,22 +10,20 @@ Implements the ChronoDump Design System:
 
 from datetime import datetime
 from typing import List, Optional
+
 from app.bot.design import (
     BRAND_HEADER,
     DIVIDER,
-    THIN_DIVIDER,
     build_decision_card,
     build_feedback_banner,
     build_urgent_alert,
     render_action_item,
     render_note_item,
     render_reminder_item,
-    render_section_header,
     render_stats_footer,
     render_vague_item,
 )
 from app.intelligence.schema import ExtractedDump
-
 
 # ---------------------------------------------------------------------------
 # 1. Onboarding & Security
@@ -106,21 +104,21 @@ def format_response_card(dump: ExtractedDump) -> str:
 
     # 1. Clean Notes
     if dump.clean_notes:
-        notes_lines = [f"\n📝 **CLEAN NOTES**"]
+        notes_lines = ["\n📝 **CLEAN NOTES**"]
         for note in dump.clean_notes:
             notes_lines.append(render_note_item(note))
         sections.append("\n".join(notes_lines))
 
     # 2. Action Items (Undated)
     if dump.action_items:
-        action_lines = [f"\n🎯 **ACTION ITEMS**"]
+        action_lines = ["\n🎯 **ACTION ITEMS**"]
         for item in dump.action_items:
             action_lines.append(render_action_item(item))
         sections.append("\n".join(action_lines))
 
     # 3. Armed Reminders (Time-critical)
     if dump.scheduled_reminders:
-        reminder_lines = [f"\n⏰ **ARMED REMINDERS**"]
+        reminder_lines = ["\n⏰ **ARMED REMINDERS**"]
         for r in dump.scheduled_reminders:
             disp = r.display_time or "Scheduled"
             reminder_lines.append(render_reminder_item(disp, r.task))
@@ -128,7 +126,7 @@ def format_response_card(dump: ExtractedDump) -> str:
 
     # 4. Needs a Nudge / Vague Reminders
     if dump.vague_reminders:
-        vague_lines = [f"\n🔍 **NEEDS A NUDGE**"]
+        vague_lines = ["\n🔍 **NEEDS A NUDGE**"]
         for v in dump.vague_reminders:
             vague_lines.append(render_vague_item(v.task, v.options or []))
         sections.append("\n".join(vague_lines))

@@ -2,11 +2,12 @@
 
 import logging
 from typing import Any, Awaitable, Callable, Dict
+
 from aiogram import BaseMiddleware
 from aiogram.types import CallbackQuery, Message, TelegramObject
 
-from app.config import settings
 from app.bot.messages import format_unauthorized_rejection
+from app.config import settings
 
 logger = logging.getLogger(__name__)
 

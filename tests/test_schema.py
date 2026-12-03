@@ -1,11 +1,8 @@
 """Unit tests for Pydantic schema validation and JSON parsing."""
 
-import json
-import pytest
-from pydantic import ValidationError
 
 from app.intelligence.llm import LLMClient
-from app.intelligence.schema import ExtractedDump, ScheduledReminder, VagueReminder
+from app.intelligence.schema import ExtractedDump
 
 
 def test_extracted_dump_valid_schema() -> None:

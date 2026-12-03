@@ -3,6 +3,7 @@
 import logging
 from datetime import datetime
 from typing import Optional
+
 from aiogram import Bot
 from apscheduler.jobstores.sqlalchemy import SQLAlchemyJobStore
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
